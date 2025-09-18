@@ -1,9 +1,13 @@
-import { ChevronsDown } from "lucide-react"
+import { ChevronsDown, ArrowRight, ExternalLink } from "lucide-react"
+import ContentWrapper from '../components/ContentWrapper'
+import { useNavigate } from 'react-router-dom'
 
 interface HeroSectionProps {
 }
 
 function HeroSection({}: HeroSectionProps) {
+  const navigate = useNavigate()
+
   return (
     <section
       className="relative isolate min-h-[100svh] w-full overflow-hidden text-center"
@@ -22,8 +26,7 @@ function HeroSection({}: HeroSectionProps) {
         />
       </div>
 
-      {/* 前景内容 */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-start px-6 md:px-0 pt-[46svh] sm:pt-[48svh] md:pt-[50svh] pb-16 md:pb-20">
+      <ContentWrapper className="relative z-10 mx-auto flex min-h-[100svh] max-w-4xl flex-col items-center justify-start px-6 md:px-0 pt-[46svh] sm:pt-[48svh] md:pt-[50svh] pb-16 md:pb-20">
         <h1
           id="hero-heading"
           className="brand-heading heading-glow mx-auto text-5xl font-extrabold leading-[1.08] sm:text-6xl md:text-7xl fade-in-up"
@@ -41,19 +44,24 @@ function HeroSection({}: HeroSectionProps) {
 
         <div className="mt-8 flex items-center gap-3 fade-in-up">
           <a
-            href="#create"
-            className="btn-primary inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold"
+            href="https://ce2v5s31zi.feishu.cn/share/base/form/shrcnOuOF1XMGI4rC81tuR5sEgc"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary group inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold"
           >
-            开始创作
+            上传视频
+            <ExternalLink className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </a>
-          <a
-            href="#learn"
-            className="btn-ghost inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold"
+          <button
+            type="button"
+            className="btn-ghost group inline-flex items-center justify-center rounded-full px-6 py-3 text-base font-semibold transition-transform duration-300 hover:translate-x-1"
+            onClick={() => navigate('/ZZComicStripe_Web/view-comic')}
           >
-            了解更多
-          </a>
+            查看连环画
+            <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
         </div>
-      </div>
+      </ContentWrapper>
 
       {/* 滚动指示器 */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-brand-1 opacity-90 scroll-indicator" aria-hidden>

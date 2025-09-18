@@ -73,7 +73,10 @@ export function FlipBookProvider({
       if (detail?.id) {
         const idx = idToIndex[detail.id]
         if (typeof idx === 'number') {
-          controllerRef.current?.pageFlip?.()?.flip(idx, 'top')
+          const pageFlipInstance = controllerRef.current?.pageFlip?.()
+          if (pageFlipInstance) {
+            pageFlipInstance.flip(idx, 'top')
+          }
         }
       }
     }
